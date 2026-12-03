@@ -15,7 +15,7 @@ const destacados = proyectos.filter(p => p.imagen);
       <p class="cargo" data-idioma="hero_subtitulo">{es.hero_subtitulo}</p>
       <p class="resumen" data-idioma="inicio_texto">{es.inicio_texto}</p>
       <div class="acciones">
-        <a class="boton" href="/proyectos"><span data-idioma="hero_cta_proyectos">{es.hero_cta_proyectos}</span> <span aria-hidden="true">↗</span></a>
+        <a class="boton" href="/proyectos" data-idioma="hero_cta_proyectos">{es.hero_cta_proyectos}</a>
         <a class="boton secundario" href="/contacto" data-idioma="hero_cta_contacto">{es.hero_cta_contacto}</a>
       </div>
     </div>
@@ -29,15 +29,16 @@ const destacados = proyectos.filter(p => p.imagen);
     </header>
     <div class="muestras">
       {destacados.map(p => <article class="muestra">
-        <a href={p.githubUrl} class:list={['captura', p.imagen]} aria-label={p.nombre}>
-          <img src={'/images/proyectos/' + p.imagen + '.webp'} alt="" loading="lazy" />
-          <span aria-hidden="true">↗</span>
-        </a>
-        <div class="ficha">
-          <p class="etiqueta" data-idioma={p.grupo}>{textos[p.grupo]}</p>
-          <h3><a href={p.githubUrl}>{p.nombre}</a></h3>
-          <p data-idioma={p.descripcionKey}>{textos[p.descripcionKey]}</p>
-          <Badges tecnologias={p.tecnologias} />
+        <div class="interior">
+          <a href={p.githubUrl} class:list={['captura', p.imagen]} aria-label={p.nombre}>
+            <img src={'/images/proyectos/' + p.imagen + '.webp'} alt="" loading="lazy" />
+          </a>
+          <div class="ficha">
+            <p class="etiqueta" data-idioma={p.grupo}>{textos[p.grupo]}</p>
+            <h3><a href={p.githubUrl}>{p.nombre}</a></h3>
+            <p data-idioma={p.descripcionKey}>{textos[p.descripcionKey]}</p>
+            <Badges tecnologias={p.tecnologias} />
+          </div>
         </div>
       </article>)}
     </div>

@@ -1,9 +1,10 @@
 ---
 interface Props {
-  tecnologias: {nombre: string; badge: string}[];
+  tecnologias: { nombre: string; badge?: string }[];
+  lista?: boolean;
 }
-const { tecnologias } = Astro.props;
+const { tecnologias, lista = false } = Astro.props;
 ---
-<div class="badges">
-  {tecnologias.map(t => <img src={t.badge} alt={t.nombre} title={t.nombre} loading="lazy" />)}
-</div>
+<ul class:list={['tecnologias', { lista }]}>
+  {tecnologias.map(t => <li>{t.nombre}</li>)}
+</ul>

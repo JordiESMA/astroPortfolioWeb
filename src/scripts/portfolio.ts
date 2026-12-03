@@ -17,6 +17,9 @@ function traducir(idioma: string) {
 }
 
 try { traducir(localStorage.getItem('idioma') || 'es'); } catch { /* El español ya se sirve en el HTML. */ }
+// La página se oculta en <head> mientras se traduce; aquí se muestra de nuevo.
+document.documentElement.classList.remove('traduciendo');
+
 selector.addEventListener('change', () => {
   traducir(selector.value);
   try { localStorage.setItem('idioma', selector.value); } catch { /* El idioma se aplica también sin almacenamiento. */ }
@@ -34,3 +37,18 @@ filtro?.addEventListener('change', () => {
     grupo.hidden = visibles === 0;
   });
 });
+
+// Brillo especular de las tarjetas: sigue al puntero (solo con ratón).
+if (matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll<HTMLElement>('.muestra').forEach(tarjeta => {
+    tarjeta.addEventListener('pointermove', e => {
+      const r = tarjeta.getBoundingClientRect();
+      tarjeta.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      tarjeta.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+    tarjeta.addEventListener('pointerleave', () => {
+      tarjeta.style.removeProperty('--mx');
+      tarjeta.style.removeProperty('--my');
+    });
+  });
+}

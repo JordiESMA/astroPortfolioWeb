@@ -13,13 +13,23 @@ const route = Astro.url.pathname.replace(/\/$/, '') || '/';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0a0f" />
+    <meta name="theme-color" content="#08070b" />
     <meta name="description" content={es.inicio_texto} />
     <link rel="icon" href="/favicon.svg" />
     <title>{title}</title>
+    <script is:inline>
+      /* Si el idioma guardado no es el español, oculta la página hasta traducirla (evita el parpadeo). */
+      try {
+        var guardado = localStorage.getItem('idioma');
+        if (guardado && guardado !== 'es') {
+          document.documentElement.classList.add('traduciendo');
+          setTimeout(function () { document.documentElement.classList.remove('traduciendo'); }, 1500);
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header class="cabecera">

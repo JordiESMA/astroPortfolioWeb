@@ -34,11 +34,11 @@ import Layout from '../layouts/Layout.astro';
     <p data-idioma="habilidadesAptitudes_texto">{es.habilidadesAptitudes_texto}</p>
   </section>
 
-  <section>
+  <section class="bloque-bio">
     <h2 data-idioma="lenguajes_titulo">{es.lenguajes_titulo}</h2>
-    <div id="stack-lista" class="rejilla">{stack.map(categoria => <article class="tarjeta stack">
+    <div id="stack-lista" class="rejilla">{stack.map(categoria => <article class="stack">
       <h3 data-idioma={categoria.categoriaKey}>{textos[categoria.categoriaKey]}</h3>
-      <Badges tecnologias={categoria.tecnologias} />
+      <Badges tecnologias={categoria.tecnologias} lista />
     </article>)}</div>
   </section>
 </Layout>
