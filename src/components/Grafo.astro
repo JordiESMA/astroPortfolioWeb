@@ -1,0 +1,61 @@
+---
+import proyectos from '../data/projects.json';
+import categorias from '../data/labelsLanguage.json';
+import es from '../data/es.json';
+
+interface Props { modo?: 'compacto' | 'completo'; }
+const { modo = 'completo' } = Astro.props;
+const textos: Record<string, string> = es;
+
+const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const idTec = (n: string) => 't-' + slug(n);
+const idProy = (n: string) => 'p-' + slug(n);
+
+// Tecnologías = las del catálogo (labelsLanguage) + las que usan los proyectos.
+const techs = new Map<string, Set<string>>();
+categorias.forEach(c => c.tecnologias.forEach(t => {
+  if (!techs.has(t.nombre)) techs.set(t.nombre, new Set());
+  techs.get(t.nombre)!.add(c.categoriaKey);
+}));
+proyectos.forEach(p => p.tecnologias.forEach(t => { if (!techs.has(t.nombre)) techs.set(t.nombre, new Set()); }));
+
+const datos = {
+  nodos: [
+    ...[...techs].map(([nombre, cats]) => ({ id: idTec(nombre), tipo: 'tec', etiqueta: nombre, cats: [...cats] })),
+    ...proyectos.map(p => ({ id: idProy(p.nombre), tipo: 'proy', etiqueta: p.nombre, cats: [] as string[], descKey: p.descripcionKey, grupo: p.grupo, url: p.githubUrl }))
+  ],
+  aristas: proyectos.flatMap(p => p.tecnologias.map(t => [idProy(p.nombre), idTec(t.nombre)]))
+};
+
+const sueltas = [...techs].filter(([, c]) => c.size === 0).map(([n]) => ({ id: idTec(n), etiqueta: n }));
+const indice = [
+  ...categorias.map(c => ({ clave: c.categoriaKey, items: c.tecnologias.map(t => ({ id: idTec(t.nombre), etiqueta: t.nombre })) })),
+  { clave: '', items: sueltas },
+  { clave: 'nav_proyectos', items: proyectos.map(p => ({ id: idProy(p.nombre), etiqueta: p.nombre })) }
+];
+---
+<div class:list={['grafo', modo]} data-grafo={JSON.stringify(datos)} data-modo={modo}>
+  <div class="grafo-barra">
+    {modo === 'compacto'
+      ? <a class="grafo-titulo" href="/sobre-mi#stack" data-idioma="lenguajes_titulo">{es.lenguajes_titulo}</a>
+      : <div class="grafo-tabs" role="group" aria-labelledby="stack-titulo">
+          <button type="button" class="chip sans" data-cat="" aria-pressed="true" data-idioma="proyectos_todos">{es.proyectos_todos}</button>
+          {categorias.map(c => <button type="button" class="chip sans" data-cat={c.categoriaKey} aria-pressed="false" data-idioma={c.categoriaKey}>{textos[c.categoriaKey]}</button>)}
+        </div>}
+  </div>
+  <div class="grafo-cuerpo">
+    <div class="caja">
+      <svg class="lienzo" aria-hidden="true" focusable="false"><g class="aristas"></g><g class="nodos"></g></svg>
+    </div>
+    {modo === 'completo' && <div class="panel" tabindex="0" role="region" aria-labelledby="stack-titulo">
+      <div class="detalle" hidden></div>
+      {indice.map(g => <section class="grupo-indice">
+        {g.clave && <h3 data-idioma={g.clave}>{textos[g.clave]}</h3>}
+        <ul class="chips">{g.items.map(i => <li><button type="button" class="chip" data-nodo={i.id} aria-pressed="false">{i.etiqueta}</button></li>)}</ul>
+      </section>)}
+    </div>}
+  </div>
+</div>
+<script>
+  import '../scripts/grafo.ts';
+</script>

@@ -1,0 +1,10 @@
+---
+interface Props {
+  tecnologias: { nombre: string }[];
+  filtro?: boolean;
+}
+const { tecnologias, filtro = false } = Astro.props;
+---
+{filtro
+  ? <ul class="etiquetas">{tecnologias.map(t => <li><button type="button" class="chip" data-tec={t.nombre} aria-pressed="false">{t.nombre}</button></li>)}</ul>
+  : <ul class="texto-tec">{tecnologias.map(t => <li>{t.nombre}</li>)}</ul>}

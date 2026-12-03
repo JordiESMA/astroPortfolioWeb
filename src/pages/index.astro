@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Badges from '../components/Badges.astro';
+import Grafo from '../components/Grafo.astro';
+import Etiquetas from '../components/Etiquetas.astro';
 import proyectos from '../data/projects.json';
 import es from '../data/es.json';
 
@@ -8,39 +9,44 @@ const textos: Record<string, string> = es;
 const destacados = proyectos.filter(p => p.imagen);
 ---
 <Layout>
-  <section class="portada">
+  <section class="inicio">
     <div class="presentacion">
-      <div class="firma"><a href="/sobre-mi" aria-label="Jordi Estirado"><img src="/images/jordi-avatar.webp" alt="" width="38" height="38" /></a><p class="disponibilidad" data-idioma="hero_saludo">{es.hero_saludo}</p></div>
-      <h1>Jordi <span>Estirado<span class="punto">.</span></span></h1>
+      <h1>Jordi Estirado.</h1>
       <p class="cargo" data-idioma="hero_subtitulo">{es.hero_subtitulo}</p>
       <p class="resumen" data-idioma="inicio_texto">{es.inicio_texto}</p>
       <div class="acciones">
         <a class="boton" href="/proyectos" data-idioma="hero_cta_proyectos">{es.hero_cta_proyectos}</a>
-        <a class="boton secundario" href="/contacto" data-idioma="hero_cta_contacto">{es.hero_cta_contacto}</a>
+        <a class="boton fantasma" href="/contacto" data-idioma="hero_cta_contacto">{es.hero_cta_contacto}</a>
       </div>
     </div>
-    <div class="arte"><img src="/images/obsidiana.webp" alt="" fetchpriority="high" width="768" height="768" /></div>
+    <Grafo modo="compacto" />
   </section>
 
-  <section class="seleccion">
+  <section class="destacados">
     <header class="titulo-seccion">
       <h2 data-idioma="inicio_proyectos_titulo">{es.inicio_proyectos_titulo}</h2>
       <a class="enlace" href="/proyectos" data-idioma="btn_ver_mas">{es.btn_ver_mas}</a>
     </header>
-    <div class="muestras">
-      {destacados.map(p => <article class="muestra">
-        <div class="interior">
-          <a href={p.githubUrl} class:list={['captura', p.imagen]} aria-label={p.nombre}>
-            <img src={'/images/proyectos/' + p.imagen + '.webp'} alt="" loading="lazy" />
+    <div class="indice">
+      <ol class="indice-lista">
+        {destacados.map((p, i) => <li class:list={{ activo: i === 0 }} data-i={i}>
+          <a class="fila" href={p.githubUrl} target="_blank" rel="noopener noreferrer" aria-labelledby={`dest-${i}`}>
+            <span class="fila-grupo" data-idioma={p.grupo}>{textos[p.grupo]}</span>
+            <h3 id={`dest-${i}`}>{p.nombre}</h3>
+            <div class="fila-extra"><div>
+              <figure class:list={['captura', 'captura-movil', p.imagen]}><img src={'/images/proyectos/' + p.imagen + '.webp'} alt="" loading="lazy" /></figure>
+              <p data-idioma={p.descripcionKey}>{textos[p.descripcionKey]}</p>
+              <Etiquetas tecnologias={p.tecnologias} />
+              <span class="ver" data-idioma="proyecto_btn_github">{es.proyecto_btn_github}</span>
+            </div></div>
           </a>
-          <div class="ficha">
-            <p class="etiqueta" data-idioma={p.grupo}>{textos[p.grupo]}</p>
-            <h3><a href={p.githubUrl}>{p.nombre}</a></h3>
-            <p data-idioma={p.descripcionKey}>{textos[p.descripcionKey]}</p>
-            <Badges tecnologias={p.tecnologias} />
-          </div>
-        </div>
-      </article>)}
+        </li>)}
+      </ol>
+      <div class="vista" aria-hidden="true">
+        {destacados.map((p, i) => <figure class:list={['captura', p.imagen, { activo: i === 0 }]} data-i={i}>
+          <img src={'/images/proyectos/' + p.imagen + '.webp'} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+        </figure>)}
+      </div>
     </div>
   </section>
 </Layout>
