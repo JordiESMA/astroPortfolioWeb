@@ -55,7 +55,5 @@
   "grupo_web": "Web applications",
   "grupo_android": "Android apps",
   "grupo_juegos": "Games",
-  "grupo_ejercicios": "Programming exercises",
-  "contacto_correo": "Email",
-  "contacto_ver_codigo": "View my code on GitHub"
+  "grupo_ejercicios": "Programming exercises"
 }

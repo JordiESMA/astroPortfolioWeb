@@ -274,7 +274,3 @@ select:hover { border-color: var(--line-hi); }
 @media (max-width: 365px) {
   .menu a { font-size: .78rem; }
 }
-.codigo-contacto { display: inline-flex; gap: .6em; color: var(--sheen-hi); padding-block: 14px; font-size: .95rem; }
-.codigo-contacto:hover { text-decoration: underline; }
-.contacto .canales { margin-top: 0; border-bottom: 1px solid var(--line); }
-.canal-texto { min-width: 0; overflow-wrap: anywhere; }
