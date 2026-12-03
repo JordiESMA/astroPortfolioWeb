@@ -273,4 +273,18 @@ select:hover { border-color: var(--line-hi); }
 }
 @media (max-width: 365px) {
   .menu a { font-size: .78rem; }
+}.perfil-tecnico { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 5vw, 72px); padding-bottom: 40px; }
+.perfil-tecnico .biografia { display: block; padding: 0; }
+.perfil-tecnico .retrato { width: clamp(90px, 11vw, 150px); margin-bottom: 18px; }
+.perfil-tecnico .foto { aspect-ratio: 1; }
+.perfil-tecnico h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+.bloque-bio p + p { margin-top: 12px; }
+.codigo-contacto { display: inline-flex; gap: .6em; color: var(--sheen-hi); padding-block: 14px; font-size: .95rem; }
+.codigo-contacto:hover { text-decoration: underline; }
+.contacto .canales { margin-top: 0; border-bottom: 1px solid var(--line); }
+.canal-texto { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .perfil-tecnico { grid-template-columns: 1fr; }
+  .perfil-tecnico .biografia { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: start; gap: 14px; }
+  .perfil-tecnico .retrato { width: 62px; margin: 0; }
 }

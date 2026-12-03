@@ -1,26 +1,30 @@
 ---
 import es from '../data/es.json';
+import Lenguajes from '../components/Lenguajes.astro';
 import Badges from '../components/Badges.astro';
 import stack from '../data/labelsLanguage.json';
 const textos: Record<string,string> = es;
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="Sobre mí | Jordi Estirado">
+  <div class="perfil-tecnico">
   <header class="biografia">
     <div class="retrato"><img src="/images/photo_cv.jpeg" alt="Jordi Estirado" class="foto" /></div>
     <div>
       <h1 data-idioma="sobreMi_titulo">{es.sobreMi_titulo}</h1>
       <p class="bio-entrada" data-idioma="sobreMi_subtitulo">{es.sobreMi_subtitulo}</p>
-      <p data-idioma="sobreMi_texto">{es.sobreMi_texto}</p>
+      <p data-idioma="carrera_practicas_texto">{es.carrera_practicas_texto}</p>
     </div>
   </header>
+  <Lenguajes />
+  </div>
 
   <section class="bloque-bio">
     <h2 data-idioma="carrera_titulo">{es.carrera_titulo}</h2>
     <div class="trayectoria">
       <article>
         <h3 data-idioma="carrera_practicas_titulo">{es.carrera_practicas_titulo}</h3>
-        <p data-idioma="carrera_practicas_texto">{es.carrera_practicas_texto}</p>
+        <p data-idioma="bio_erp">{es.bio_erp}</p>
       </article>
       <article>
         <h3 data-idioma="carrera_dam_titulo">{es.carrera_dam_titulo}</h3>
@@ -31,12 +35,13 @@ import Layout from '../layouts/Layout.astro';
 
   <section class="bloque-bio">
     <h2 data-idioma="habilidadesAptitudes_titulo">{es.habilidadesAptitudes_titulo}</h2>
-    <p data-idioma="habilidadesAptitudes_texto">{es.habilidadesAptitudes_texto}</p>
+    <div><p data-idioma="sobreMi_texto">{es.sobreMi_texto}</p>
+    <p data-idioma="habilidadesAptitudes_texto">{es.habilidadesAptitudes_texto}</p></div>
   </section>
 
   <section class="bloque-bio">
     <h2 data-idioma="lenguajes_titulo">{es.lenguajes_titulo}</h2>
-    <div id="stack-lista" class="rejilla">{stack.map(categoria => <article class="stack">
+    <div id="stack-lista" class="rejilla">{stack.filter(c => c.categoriaKey !== 'cat_lenguajes').map(categoria => <article class="stack">
       <h3 data-idioma={categoria.categoriaKey}>{textos[categoria.categoriaKey]}</h3>
       <Badges tecnologias={categoria.tecnologias} lista />
     </article>)}</div>
