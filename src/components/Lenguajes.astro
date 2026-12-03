@@ -1,7 +1,6 @@
 ---
 import es from '../data/es.json';
 import categorias from '../data/labelsLanguage.json';
-import proyectos from '../data/projects.json';
 
 const lenguajes = categorias.find(c => c.categoriaKey === 'cat_lenguajes')!.tecnologias;
 const ejemplos: Record<string, string> = {
@@ -16,18 +15,13 @@ const ejemplos: Record<string, string> = {
 ---
 <section class="explorador" aria-labelledby="lenguajes">
   <h2 id="lenguajes" data-idioma="cat_lenguajes">{es.cat_lenguajes}</h2>
-  {lenguajes.map(({ nombre }, i) => {
-    const relacionados = proyectos.filter(p => p.tecnologias.some(t => t.nombre === nombre));
-    return <details name="lenguaje" open={i === 0}>
+  {lenguajes.map(({ nombre }, i) => <details name="lenguaje" open={i === 0}>
       <summary>{nombre}<span aria-hidden="true">+</span></summary>
       <div class="leng-detalle">
         <p class="etiqueta" data-idioma="leng_ejemplo">{es.leng_ejemplo}</p>
         <pre><code>{ejemplos[nombre]}</code></pre>
-        {relacionados.length > 0 && <div class="repos-lenguaje">{relacionados.map(p =>
-          <a href={p.githubUrl}>{p.nombre} ↗</a>)}</div>}
       </div>
-    </details>;
-  })}
+    </details>)}
 </section>
 <style>
   .explorador { border: 1px solid var(--line); padding: clamp(18px, 3vw, 36px); background: linear-gradient(140deg, var(--obs-2), var(--obs-1) 65%); }
@@ -40,7 +34,5 @@ const ejemplos: Record<string, string> = {
   details[open] summary span { transform: rotate(45deg); }
   .leng-detalle { padding: 4px 0 16px; }
   pre { margin: 6px 0; padding: 12px 14px; background: var(--obs-0); border-left: 2px solid var(--sheen-lo); color: var(--sheen-hi); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; }
-  .repos-lenguaje { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
-  .repos-lenguaje a { color: var(--soft); font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) { details[open] .leng-detalle { animation: aparece .2s ease-out; } }
 </style>
