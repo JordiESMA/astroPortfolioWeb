@@ -45,7 +45,6 @@
   "contacto_tipo_codigo": "Codi font",
   "contacto_github_desc": "Explora el codi dels meus projectes.",
   "idioma_label": "Idioma",
-  "proyecto_tallerMecanico": "Portal de taller que connecta Laravel amb Velneo per consultar vehicles, gestionar reparacions i donar accés a clients i mecànics.",
   "proyecto_ShareTicket": "Aplicació Android per compartir la llista de la compra. Cada persona pot afegir articles, agrupar-los per categoria i marcar el que ja ha comprat.",
   "proyecto_atlas-de-aethria": "Joc d’estratègia per torns per a dos jugadors. Permet jugar en local o crear una sala P2P i té una versió per a Windows.",
   "proyecto_footballLeaugue": "Aplicació web per registrar equips, jugadors i resultats. A partir dels partits calcula la classificació de la lliga.",

@@ -45,7 +45,6 @@
   "contacto_tipo_codigo": "Código fuente",
   "contacto_github_desc": "Explora el código de mis proyectos.",
   "idioma_label": "Idioma",
-  "proyecto_tallerMecanico": "Portal de taller que conecta Laravel con Velneo para consultar vehículos, gestionar reparaciones y dar acceso a clientes y mecánicos.",
   "proyecto_ShareTicket": "App Android para compartir la lista de la compra. Cada persona puede añadir artículos, organizarlos por categoría y marcar lo que ya ha comprado.",
   "proyecto_atlas-de-aethria": "Juego de estrategia por turnos para dos jugadores. Permite jugar en local o crear una sala P2P y cuenta con una versión para Windows.",
   "proyecto_footballLeaugue": "Aplicación web para registrar equipos, jugadores y resultados. A partir de los partidos calcula la clasificación de la liga.",

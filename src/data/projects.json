@@ -1,25 +1,5 @@
 [
   {
-    "nombre": "Taller mecánico",
-    "descripcionKey": "proyecto_tallerMecanico",
-    "githubUrl": "https://github.com/JordiESMA/tallerMecanico",
-    "tecnologias": [
-      {
-        "nombre": "Laravel",
-        "badge": "https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white"
-      },
-      {
-        "nombre": "PHP",
-        "badge": "https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white"
-      },
-      {
-        "nombre": "Velneo",
-        "badge": "https://img.shields.io/badge/Velneo-982C48.svg?style=for-the-badge"
-      }
-    ],
-    "grupo": "grupo_web"
-  },
-  {
     "nombre": "ShareTicket",
     "descripcionKey": "proyecto_ShareTicket",
     "githubUrl": "https://github.com/JordiESMA/ShareTicket",

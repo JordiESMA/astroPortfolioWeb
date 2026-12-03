@@ -45,7 +45,6 @@
   "contacto_tipo_codigo": "Source code",
   "contacto_github_desc": "Browse the source code for my projects.",
   "idioma_label": "Language",
-  "proyecto_tallerMecanico": "Workshop portal connecting Laravel to Velneo so customers and mechanics can look up vehicles and manage repairs.",
   "proyecto_ShareTicket": "Android app for shared shopping lists. Each person can add items, group them by category and tick off purchases.",
   "proyecto_atlas-de-aethria": "Two-player turn-based strategy game for Windows with local play and peer-to-peer rooms.",
   "proyecto_footballLeaugue": "Web application for recording teams, players and results. Match results determine the league standings.",
