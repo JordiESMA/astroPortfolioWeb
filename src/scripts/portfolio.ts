@@ -38,6 +38,34 @@ filtro?.addEventListener('change', () => {
   });
 });
 
+const portada = document.querySelector<HTMLElement>('.portada');
+const piedra = portada?.querySelector<HTMLElement>('.arte');
+if (portada && piedra) {
+  const movimiento = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const centrar = () => {
+    piedra.style.removeProperty('--piedra-x');
+    piedra.style.removeProperty('--piedra-y');
+    piedra.style.removeProperty('--piedra-giro');
+  };
+  // El texto de la portada se superpone a parte de la piedra.
+  portada.addEventListener('pointermove', e => {
+    if (!movimiento.matches || e.pointerType === 'touch') return;
+    const rect = piedra.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width * 2 - 1;
+    const y = (e.clientY - rect.top) / rect.height * 2 - 1;
+    if (Math.abs(x) > 1 || Math.abs(y) > 1) {
+      centrar();
+      return;
+    }
+    piedra.style.setProperty('--piedra-x', `${x * 12}px`);
+    piedra.style.setProperty('--piedra-y', `${y * 9}px`);
+    piedra.style.setProperty('--piedra-giro', `${x * 1.5}deg`);
+  });
+  portada.addEventListener('pointerleave', centrar);
+  portada.addEventListener('pointercancel', centrar);
+  movimiento.addEventListener('change', centrar);
+}
+
 // Brillo especular de las tarjetas: sigue al puntero (solo con ratón).
 if (matchMedia('(hover: hover)').matches) {
   document.querySelectorAll<HTMLElement>('.muestra').forEach(tarjeta => {

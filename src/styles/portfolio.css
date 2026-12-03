@@ -19,7 +19,7 @@
   --glow: rgba(122, 86, 204, .2);
   --glow-cool: rgba(70, 96, 160, .09);
   --spec: rgba(185, 154, 242, .14);
-  --glass: rgba(8, 7, 11, .8);
+  --glass: rgba(16, 13, 23, .56);
   --display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
   --texto: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ancho: min(1180px, 90%);
@@ -66,7 +66,14 @@ select {
 select:hover { border-color: var(--line-hi); }
 
 /* ---------- Cabecera ---------- */
-.cabecera { position: sticky; top: 0; z-index: 20; background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); }
+.cabecera { position: sticky; top: 0; z-index: 20; background: var(--obs-1); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cabecera {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(14px) saturate(1.35);
+    backdrop-filter: blur(14px) saturate(1.35);
+  }
+}
 .cabecera::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line-hi) 20%, var(--sheen-lo) 50%, var(--line-hi) 80%, transparent); }
 .barra { min-height: var(--cabecera); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 11px; justify-self: start; font-family: var(--display); font-weight: 700; font-size: .98rem; letter-spacing: -.02em; }
@@ -225,6 +232,13 @@ select:hover { border-color: var(--line-hi); }
   .correo-directo { transition: background-size .25s ease-out; }
   .fila-proyecto::before { transition: transform .2s ease-out; }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .arte { overflow: clip; }
+  .arte img {
+    transform: translate(var(--piedra-x, 0px), var(--piedra-y, 0px)) rotate(var(--piedra-giro, 0deg));
+    transition: transform 230ms ease-out;
+  }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 820px) {
@@ -247,7 +261,7 @@ select:hover { border-color: var(--line-hi); }
 }
 @media (max-width: 650px) {
   main, .barra, .pie { width: 91%; }
-  .cabecera { position: static; }
+  html { scroll-padding-top: 7rem; }
   .barra { min-height: 0; grid-template-columns: 1fr auto; gap: 0 8px; padding-top: 10px; }
   #idioma { grid-column: 2; grid-row: 1; min-height: 44px; }
   .menu { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
