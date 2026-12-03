@@ -1,9 +1,13 @@
 ---
 import es from '../data/es.json';
-import Badges from '../components/Badges.astro';
 import stack from '../data/labelsLanguage.json';
-const textos: Record<string,string> = es;
 import Layout from '../layouts/Layout.astro';
+
+const tecnicas = stack.filter(c => c.categoriaKey !== 'cat_herramientas').flatMap(c => c.tecnologias);
+const grupos = [
+  { titulo: 'skills_tecnicas', items: [...new Map(tecnicas.map(t => [t.nombre, t])).values()] },
+  { titulo: 'cat_herramientas', items: stack.find(c => c.categoriaKey === 'cat_herramientas')!.tecnologias }
+] as const;
 ---
 <Layout title="Sobre mí | Jordi Estirado">
   <header class="biografia">
@@ -34,11 +38,32 @@ import Layout from '../layouts/Layout.astro';
     <p data-idioma="habilidadesAptitudes_texto">{es.habilidadesAptitudes_texto}</p>
   </section>
 
-  <section class="bloque-bio">
-    <h2 data-idioma="lenguajes_titulo">{es.lenguajes_titulo}</h2>
-    <div id="stack-lista" class="rejilla">{stack.map(categoria => <article class="stack">
-      <h3 data-idioma={categoria.categoriaKey}>{textos[categoria.categoriaKey]}</h3>
-      <Badges tecnologias={categoria.tecnologias} lista />
-    </article>)}</div>
+  <section class="habilidades" aria-labelledby="titulo-habilidades">
+    <h2 id="titulo-habilidades" data-idioma="lenguajes_titulo">{es.lenguajes_titulo}</h2>
+    {grupos.map(({ titulo, items }) => <section>
+      <h3 data-idioma={titulo}>{es[titulo]}</h3>
+      <ul class="mosaico">
+        {items.map(t => <li>
+          {t.icono
+            ? <img src={'/images/tecnologias/' + t.icono + '.svg'} alt="" width="42" height="42" loading="lazy" />
+            : <span class="simbolo" aria-hidden="true">{t.simbolo}</span>}
+          <span>{t.nombre}</span>
+        </li>)}
+      </ul>
+    </section>)}
   </section>
 </Layout>
+
+<style>
+  .habilidades { border-top: 1px solid var(--line); padding-top: clamp(32px, 5vw, 64px); text-align: center; }
+  .habilidades h2 { color: var(--sheen-hi); }
+  .habilidades section { margin-top: clamp(26px, 4vw, 48px); }
+  .habilidades h3 { margin-bottom: 20px; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+  .mosaico { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.3vw, 16px); margin: 0; padding: 0; list-style: none; }
+  .mosaico li { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 116px; padding: 12px 6px; border: 1px solid var(--line-faint); border-radius: 10px; background: var(--obs-1); font-weight: 600; font-size: .9rem; }
+  .mosaico img { object-fit: contain; }
+  .simbolo { display: grid; place-items: center; width: 42px; height: 42px; background: var(--obs-3); color: var(--sheen-hi); border-radius: 8px; font: bold 1.05rem monospace; }
+  @media (hover: hover) { .mosaico li:hover { border-color: var(--sheen-lo); background: var(--obs-2); } }
+  @media (max-width: 760px) { .mosaico { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 440px) { .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

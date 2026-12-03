@@ -4,31 +4,38 @@
     "tecnologias": [
       {
         "nombre": "Java",
-        "badge": "https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white"
+        "badge": "https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white",
+        "icono": "java"
       },
       {
         "nombre": "PHP",
-        "badge": "https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white"
+        "badge": "https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white",
+        "icono": "php"
       },
       {
         "nombre": "JavaScript",
-        "badge": "https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E"
+        "badge": "https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E",
+        "icono": "javascript"
       },
       {
         "nombre": "Swift",
-        "badge": "https://img.shields.io/badge/Swift-F05138.svg?style=for-the-badge&logo=swift&logoColor=white"
+        "badge": "https://img.shields.io/badge/Swift-F05138.svg?style=for-the-badge&logo=swift&logoColor=white",
+        "icono": "swift"
       },
       {
         "nombre": "Kotlin",
-        "badge": "https://img.shields.io/badge/Kotlin-7F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white"
+        "badge": "https://img.shields.io/badge/Kotlin-7F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white",
+        "icono": "kotlin"
       },
       {
         "nombre": "SQL",
-        "badge": "https://img.shields.io/badge/SQL-336791.svg?style=for-the-badge"
+        "badge": "https://img.shields.io/badge/SQL-336791.svg?style=for-the-badge",
+        "simbolo": "SQL"
       },
       {
         "nombre": "PL/SQL",
-        "badge": "https://img.shields.io/static/v1?label=&message=PL%2FSQL&color=B83227&style=for-the-badge"
+        "badge": "https://img.shields.io/static/v1?label=&message=PL%2FSQL&color=B83227&style=for-the-badge",
+        "simbolo": "PL"
       }
     ]
   },
@@ -37,19 +44,23 @@
     "tecnologias": [
       {
         "nombre": "Laravel",
-        "badge": "https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white"
+        "badge": "https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white",
+        "icono": "laravel"
       },
       {
         "nombre": "Astro",
-        "badge": "https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white"
+        "badge": "https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white",
+        "icono": "astro"
       },
       {
         "nombre": "Bootstrap",
-        "badge": "https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white"
+        "badge": "https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white",
+        "icono": "bootstrap"
       },
       {
         "nombre": "Blade",
-        "badge": "https://img.shields.io/badge/Laravel%20Blade-FF2D20?style=for-the-badge&logo=laravel&logoColor=white"
+        "badge": "https://img.shields.io/badge/Laravel%20Blade-FF2D20?style=for-the-badge&logo=laravel&logoColor=white",
+        "simbolo": "@"
       }
     ]
   },
@@ -58,11 +69,13 @@
     "tecnologias": [
       {
         "nombre": "Spring Boot",
-        "badge": "https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white"
+        "badge": "https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white",
+        "icono": "spring"
       },
       {
         "nombre": "REST APIs",
-        "badge": "https://img.shields.io/badge/REST%20API-005571?style=for-the-badge&logo=json&logoColor=white"
+        "badge": "https://img.shields.io/badge/REST%20API-005571?style=for-the-badge&logo=json&logoColor=white",
+        "simbolo": "{ }"
       }
     ]
   },
@@ -71,19 +84,23 @@
     "tecnologias": [
       {
         "nombre": "HTML",
-        "badge": "https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white"
+        "badge": "https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white",
+        "icono": "html5"
       },
       {
         "nombre": "CSS",
-        "badge": "https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white"
+        "badge": "https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white",
+        "icono": "css3"
       },
       {
         "nombre": "JavaScript",
-        "badge": "https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E"
+        "badge": "https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E",
+        "icono": "javascript"
       },
       {
         "nombre": "Thymeleaf",
-        "badge": "https://img.shields.io/badge/Thymeleaf-%23005C0F.svg?style=for-the-badge&logo=Thymeleaf&logoColor=white"
+        "badge": "https://img.shields.io/badge/Thymeleaf-%23005C0F.svg?style=for-the-badge&logo=Thymeleaf&logoColor=white",
+        "icono": "thymeleaf"
       }
     ]
   },
@@ -92,11 +109,13 @@
     "tecnologias": [
       {
         "nombre": "MySQL",
-        "badge": "https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white"
+        "badge": "https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white",
+        "icono": "mysql"
       },
       {
         "nombre": "PostgreSQL",
-        "badge": "https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white"
+        "badge": "https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white",
+        "icono": "postgresql"
       }
     ]
   },
@@ -105,15 +124,18 @@
     "tecnologias": [
       {
         "nombre": "Git",
-        "badge": "https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white"
+        "badge": "https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white",
+        "icono": "git"
       },
       {
         "nombre": "VS Code",
-        "badge": "https://img.shields.io/badge/VS%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white"
+        "badge": "https://img.shields.io/badge/VS%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white",
+        "icono": "vscode"
       },
       {
         "nombre": "Postman",
-        "badge": "https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white"
+        "badge": "https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white",
+        "icono": "postman"
       }
     ]
   }
